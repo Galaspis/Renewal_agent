@@ -14,6 +14,7 @@ const KIND_LABEL: Record<ActivityKind, string> = {
   receipt: "אישור נשלח",
   alert: "תזכורת נשלחה",
   action: "כפתור נלחץ",
+  import: "ייבוא חודשי",
 };
 
 const KIND_TONE: Record<ActivityKind, string> = {
@@ -21,6 +22,7 @@ const KIND_TONE: Record<ActivityKind, string> = {
   receipt: "bg-line/60 text-muted",
   alert: "bg-warn/10 text-warn",
   action: "bg-ok/10 text-ok",
+  import: "bg-accent-soft text-accent",
 };
 
 function dayOf(iso: string): string {

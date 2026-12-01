@@ -1,17 +1,20 @@
 import { listActiveItems, type ItemInput } from "./items";
 import { NOTICE_DEFAULTS } from "./categories";
 import { isCategoryValue } from "./extract-renewal";
-import type { Proposal } from "./types";
+import type { Proposal, RenewalItem } from "./types";
 
 function norm(value: string | null | undefined) {
   return (value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-export function matchExistingItem(input: { name: string | null; provider: string | null }) {
+export function matchExistingItem(
+  input: { name: string | null; provider: string | null },
+  candidates: RenewalItem[] = listActiveItems(),
+) {
   const name = norm(input.name);
   const provider = norm(input.provider);
   if (!name && !provider) return null;
-  for (const item of listActiveItems()) {
+  for (const item of candidates) {
     const itemName = norm(item.name);
     const itemProvider = norm(item.provider);
     if (provider && itemProvider && (provider.includes(itemProvider) || itemProvider.includes(provider))) {

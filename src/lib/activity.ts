@@ -4,7 +4,7 @@ import { queryAll, run } from "./db";
 // A short, human-readable log of what the tool did: email received and what became of
 // it, reminder sent, button pressed. Shown later in the app; written from everywhere.
 
-export type ActivityKind = "inbound" | "receipt" | "alert" | "action";
+export type ActivityKind = "inbound" | "receipt" | "alert" | "action" | "import";
 
 export type ActivityRow = {
   id: string;

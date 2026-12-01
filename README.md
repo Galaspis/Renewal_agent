@@ -12,8 +12,25 @@ Live at **https://karbol.gallab.top** behind the gallab Google login (the previo
 | Reminders: ladder, buttons, acknowledgement, daily timing, what the app shows | `docs/reminders.md` |
 | Receipt emails and the one-tap buttons | `src/lib/receipts.ts`, `src/lib/action-links.ts`, page `src/app/a/[token]/route.ts` |
 | Forwarded email intake (Resend webhook) | `src/app/api/inbound/route.ts`, `src/lib/inbound.ts`, `src/lib/ingest-email.ts` |
+| Monthly insurance import | `src/app/api/import/route.ts`, `src/lib/import-scan.ts` (see "ייבוא חודשי" below) |
 | Caddy site (public paths, login) | `deploy/renewals.caddy` |
 | Example environment | `.env.example` |
+
+## ייבוא חודשי
+
+ב־1 בכל חודש אוטומציה חיצונית שולחת מייל "🛡️ עדכון ביטוחים חודשי" עם רשימת שינויים ב־JSON. משימה מתוזמנת של Claude Code על המחשב (`monthly-insurance-dashboard-update`, ‏10:00) קוראת את המייל ושולחת את הרשימה ל־`POST https://karbol.gallab.top/api/import`, עם `Authorization: Bearer <CRON_SECRET>`. אותו ערך נמצא ב־`/srv/renewals/.env` בשרת וב־`.env.local` על המחשב (לא ב־git).
+
+גוף הבקשה: `{ "source": "<נושא המייל>", "changes": [ ... ] }`. לכל שינוי הכלי עונה באחת משלוש תשובות:
+
+| תשובה | מתי | מה קורה |
+|---|---|---|
+| `updated` | מספר הפוליסה מתאים לפריט פעיל, או ששם / חברה מתאימים לפריט **אחד בלבד** מאותו סוג ביטוח | מתעדכנים תאריך חידוש, תאריך התחלה ומחיר שנתי; "דורש החלטה" מדליק את הסימון "דורש טיפול" |
+| `draft` | אין התאמה, או שיש ספק (כמה מועמדים, מספר פוליסה אחר) | טיוטה ב"טיוטות" לאישור |
+| `duplicate` | כבר נוצרה טיוטה לאותו `id` | כלום |
+
+- בהערות הפריט: מה שמעל השורה "— מהסריקה החודשית —" שלכם ונשמר; מה שמתחתיה נכתב מחדש בכל ייבוא.
+- תאריך סיום מוקדם בכמעט שנה ומעלה מהתאריך השמור שייך למחזור שכבר חודש: התאריכים והמחיר נשארים (`keptDates`).
+- טיוטה שאושרה נכנסת כביטוח בלי סוג (רכב / דירה וכו׳); בוחרים אותו בעריכת הפריט.
 
 ## Run it on this PC
 
